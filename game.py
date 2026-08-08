@@ -52,9 +52,9 @@ class BullRushGame:
         session.tickets[user_id] = current + 1
         return current + 1
 
-    def settle(self, group_id: int, *, drunk: bool, now: float) -> RushResult | None:
+    def settle(self, group_id: int, *, drunk: bool, now: float, force: bool = False) -> RushResult | None:
         session = self._sessions.get(group_id)
-        if session is None or now < session.deadline:
+        if session is None or (now < session.deadline and not force):
             return None
         del self._sessions[group_id]
         if not session.tickets:

@@ -15,11 +15,11 @@ from pallas.api.perm import group_message_permission_for_command
 try:
     from .config import get_config
     from .game import BullRushGame, RushAttack, RushEffect
-    from .texts import OPENING_TEXT, render_attack_text, resized_opening_image
+    from .texts import OPENING_TEXT, render_attack_text, render_join_text, resized_opening_image
 except ImportError:
     from config import get_config
     from game import BullRushGame, RushAttack, RushEffect
-    from texts import OPENING_TEXT, render_attack_text, resized_opening_image
+    from texts import OPENING_TEXT, render_attack_text, render_join_text, resized_opening_image
 
 GAME = BullRushGame()
 
@@ -63,7 +63,7 @@ async def handle_start(bot: Bot, event: GroupMessageEvent) -> None:
 
 
 @join_matcher.handle()
-async def handle_join(event: GroupMessageEvent) -> None:
+async def handle_join(bot: Bot, event: GroupMessageEvent) -> None:
     config = get_config()
     count = GAME.join(
         event.group_id,
@@ -72,15 +72,22 @@ async def handle_join(event: GroupMessageEvent) -> None:
         max_entries=config.max_entries_per_user,
     )
     if count:
-        await join_matcher.send(f"无需退路。( {count} / {config.max_entries_per_user} )")
+        await join_matcher.send(render_join_text(count=count, total=config.max_entries_per_user))
+    if count == config.max_entries_per_user:
+        await settle_game(bot, event.self_id, event.group_id, force=True)
 
 
 async def settle_after_window(bot: Bot, bot_id: int, group_id: int, window_sec: int) -> None:
     await asyncio.sleep(window_sec)
+    await settle_game(bot, bot_id, group_id)
+
+
+async def settle_game(bot: Bot, bot_id: int, group_id: int, *, force: bool = False) -> None:
     result = GAME.settle(
         group_id,
         drunk=await BotConfig(bot_id, group_id).drunkenness() > 0,
         now=time.monotonic(),
+        force=force,
     )
     if result is None:
         return

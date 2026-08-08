@@ -22,6 +22,10 @@ MISS_TEXTS = (
 OPENING_IMAGE = Path(__file__).parent / "assets" / "bull-rush.png"
 
 
+def render_join_text(*, count: int, total: int) -> str:
+    return f"{MISS_TEXTS[(count - 1) % len(MISS_TEXTS)]}( {count} / {total} )"
+
+
 def render_attack_text(attack: RushAttack, *, count: int, total: int) -> str:
     if attack.effect is RushEffect.MISS:
         return MISS_TEXTS[(count - 1) % len(MISS_TEXTS)]

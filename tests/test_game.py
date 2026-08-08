@@ -37,6 +37,18 @@ def test_join_caps_each_user_at_three_entries():
     assert [game.join(group_id=1, user_id=10, now=101.0) for _ in range(4)] == [1, 2, 3, 0]
 
 
+def test_full_entries_force_immediate_settlement():
+    game = BullRushGame(rng_seed=1)
+    assert game.open(group_id=1, now=100.0, window_sec=15, cooldown_sec=30)
+    assert [game.join(group_id=1, user_id=10, now=101.0) for _ in range(3)] == [1, 2, 3]
+
+    result = game.settle(group_id=1, drunk=False, now=101.0, force=True)
+
+    assert result is not None
+    assert len(result.attacks) == 1
+    assert game.settle(group_id=1, drunk=False, now=115.0) is None
+
+
 
 def test_open_respects_the_group_cooldown_after_settlement():
     game = BullRushGame(rng_seed=1)

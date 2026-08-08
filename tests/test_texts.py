@@ -3,7 +3,7 @@ from io import BytesIO
 from PIL import Image
 
 from game import RushAttack, RushEffect
-from texts import OPENING_TEXT, render_attack_text, resized_opening_image
+from texts import OPENING_TEXT, render_attack_text, render_join_text, resized_opening_image
 
 
 def test_opening_text_is_the_approved_line():
@@ -12,6 +12,12 @@ def test_opening_text_is_the_approved_line():
 
 def test_miss_reuses_the_roulette_text_pool():
     assert render_attack_text(RushAttack(user_id=42, effect=RushEffect.MISS), count=1, total=1) == "无需退路。"
+
+
+def test_join_text_rotates_the_roulette_text_pool():
+    assert render_join_text(count=1, total=3) == "无需退路。( 1 / 3 )"
+    assert render_join_text(count=2, total=3) == "英雄们啊，为这最强大的信念，请站在我们这边。( 2 / 3 )"
+    assert render_join_text(count=3, total=3) == "颤抖吧，在真正的勇敢面前。( 3 / 3 )"
 
 
 def test_opening_image_is_downscaled_before_delivery():
