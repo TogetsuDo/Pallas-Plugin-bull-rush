@@ -37,8 +37,8 @@ __plugin_meta__ = PluginMetadata(
         "exact_plaintexts": ["牛牛冲击", "牛牛不要"],
         "ingress_fanout": {"scope": "always", "plaintexts": ["牛牛冲击", "牛牛不要"]},
         "command_permissions": command_perm_list(
-            command_perm_row("bull_rush.start", "牛牛冲击"),
-            command_perm_row("bull_rush.join", "牛牛不要"),
+            command_perm_row("bull_rush.start", "牛牛冲击", "everyone"),
+            command_perm_row("bull_rush.join", "牛牛不要", "everyone"),
         ),
         "command_limits": command_limit_list(
             command_limit_row("bull_rush.start", 5),
