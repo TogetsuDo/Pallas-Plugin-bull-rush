@@ -26,7 +26,7 @@ class RushResult:
 @dataclass
 class RushSession:
     deadline: float
-    participants: list[int]
+    tickets: dict[int, int]
 
 
 class BullRushGame:
@@ -38,26 +38,34 @@ class BullRushGame:
     def open(self, group_id: int, *, now: float, window_sec: int, cooldown_sec: int) -> bool:
         if group_id in self._sessions or now < self._cooldown_until.get(group_id, 0):
             return False
-        self._sessions[group_id] = RushSession(deadline=now + window_sec, participants=[])
+        self._sessions[group_id] = RushSession(deadline=now + window_sec, tickets={})
         self._cooldown_until[group_id] = now + cooldown_sec
         return True
 
-    def join(self, group_id: int, user_id: int, *, now: float) -> bool:
+    def join(self, group_id: int, user_id: int, *, now: float, max_entries: int = 3) -> int:
         session = self._sessions.get(group_id)
-        if session is None or now >= session.deadline or user_id in session.participants:
-            return False
-        session.participants.append(user_id)
-        return True
+        if session is None or now >= session.deadline:
+            return 0
+        current = session.tickets.get(user_id, 0)
+        if current >= max_entries:
+            return 0
+        session.tickets[user_id] = current + 1
+        return current + 1
 
     def settle(self, group_id: int, *, drunk: bool, now: float) -> RushResult | None:
         session = self._sessions.get(group_id)
         if session is None or now < session.deadline:
             return None
         del self._sessions[group_id]
-        if not session.participants:
+        if not session.tickets:
             return None
 
-        attack_count = 1 if not drunk else min(len(session.participants), self._random.randint(2, 4))
-        targets = self._random.sample(session.participants, k=attack_count)
+        attack_count = 1 if not drunk else min(len(session.tickets), self._random.randint(2, 4))
+        tickets = dict(session.tickets)
+        targets = []
+        for _ in range(attack_count):
+            target = self._random.choices(list(tickets), weights=list(tickets.values()), k=1)[0]
+            targets.append(target)
+            del tickets[target]
         attacks = tuple(RushAttack(user_id=target, effect=self._random.choice(tuple(RushEffect))) for target in targets)
         return RushResult(attacks=attacks)

@@ -58,13 +58,21 @@ async def handle_start(bot: Bot, event: GroupMessageEvent) -> None:
     ):
         return
     await start_matcher.send(OPENING_TEXT)
-    await start_matcher.send(MessageSegment.image(file=resized_opening_image(max_side=480)))
+    await start_matcher.send(MessageSegment.image(file=resized_opening_image(max_side=160)))
     asyncio.create_task(settle_after_window(bot, event.self_id, event.group_id, config.window_sec))
 
 
 @join_matcher.handle()
 async def handle_join(event: GroupMessageEvent) -> None:
-    GAME.join(event.group_id, event.user_id, now=time.monotonic())
+    config = get_config()
+    count = GAME.join(
+        event.group_id,
+        event.user_id,
+        now=time.monotonic(),
+        max_entries=config.max_entries_per_user,
+    )
+    if count:
+        await join_matcher.send(f"无需退路。( {count} / {config.max_entries_per_user} )")
 
 
 async def settle_after_window(bot: Bot, bot_id: int, group_id: int, window_sec: int) -> None:

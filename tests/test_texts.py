@@ -15,8 +15,8 @@ def test_miss_reuses_the_roulette_text_pool():
 
 
 def test_opening_image_is_downscaled_before_delivery():
-    image_data = resized_opening_image(max_side=480)
+    image_data = resized_opening_image(max_side=160)
 
     with Image.open(BytesIO(image_data)) as image:
         assert image.format == "PNG"
-        assert max(image.size) <= 480
+        assert max(image.size) <= 160
