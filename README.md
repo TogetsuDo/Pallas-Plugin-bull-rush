@@ -1,16 +1,22 @@
 <p align="center">
-  <img src="./assets/bull-rush.png" width="220" height="220" alt="牛牛冲击">
+  <img src="./assets/icon.png" width="220" height="220" alt="牛牛冲击">
 </p>
 
 <h1 align="center">牛牛冲击 bull_rush</h1>
 
 <p align="center">帕拉斯主题的群内随机冲击小游戏。</p>
 
+<p align="center">
+  <img alt="社区插件" src="https://img.shields.io/badge/%E7%A4%BE%E5%8C%BA%E6%8F%92%E4%BB%B6-4B5563">
+  <img alt="版本" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v0.1.0-2563EB">
+  <img alt="Pallas" src="https://img.shields.io/badge/Pallas-%3E%3D4.0-2563EB">
+</p>
+
 ## 安装
 
 **最低要求**：Pallas-Bot 4.0 及以上。
 
-将本仓库克隆到 Bot 的 `local/plugins/bull_rush/`，或在控制台插件商店选择 Git 直装。目录名必须为 `bull_rush`。
+任选其一：在控制台「插件商店 → 社区插件」安装，或将本仓库克隆到 Bot 的 `local/plugins/bull_rush/`。目录名必须为 `bull_rush`。
 
 ```bash
 git clone https://github.com/TogetsuDo/Pallas-Plugin-bull-rush.git local/plugins/bull_rush
@@ -45,6 +51,12 @@ git clone https://github.com/TogetsuDo/Pallas-Plugin-bull-rush.git local/plugins
 | `牛牛不要` | 所有人 |
 
 实际权限以控制台「命令权限」配置为准。
+
+## 已知限制
+
+- 玩法仅响应明确命令，不会因 @牛牛 或智能对话自动触发。
+- 源石法术的禁言只对普通成员尝试执行；牛牛没有群管理权限时会自动降级为剧情效果。
+- 同一人重复入局会增加被抽取的权重，但醉酒霸体的多次攻击不会重复命中同一人。
 
 ## 更新日志
 
