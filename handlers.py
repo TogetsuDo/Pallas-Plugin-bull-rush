@@ -10,6 +10,7 @@ from nonebot.exception import ActionFailed
 from nonebot.rule import Rule
 
 from pallas.api.config import BotConfig
+from pallas.api.logging import format_plugin_event
 from pallas.api.perm import group_message_permission_for_command
 
 try:
@@ -57,6 +58,12 @@ async def handle_start(bot: Bot, event: GroupMessageEvent) -> None:
         cooldown_sec=config.start_cooldown_sec,
     ):
         return
+    logger.info(
+        format_plugin_event(
+            "bull_rush_start",
+            f"Bot [{event.self_id}] opened a bull rush in group [{event.group_id}]",
+        )
+    )
     await start_matcher.send(OPENING_TEXT)
     await start_matcher.send(MessageSegment.image(file=resized_opening_image(max_side=160)))
     asyncio.create_task(settle_after_window(bot, event.self_id, event.group_id, config.window_sec))
@@ -91,6 +98,12 @@ async def settle_game(bot: Bot, bot_id: int, group_id: int, *, force: bool = Fal
     )
     if result is None:
         return
+    logger.info(
+        format_plugin_event(
+            "bull_rush_settle",
+            f"Bot [{bot_id}] settled a bull rush in group [{group_id}] (attacks={len(result.attacks)})",
+        )
+    )
     for count, attack in enumerate(result.attacks, start=1):
         await send_attack(bot, bot_id, group_id, attack.user_id, attack.effect, count, len(result.attacks))
 
