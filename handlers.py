@@ -101,7 +101,7 @@ async def settle_game(bot: Bot, bot_id: int, group_id: int, *, force: bool = Fal
     logger.info(
         format_plugin_event(
             "bull_rush_settle",
-            f"Bot [{bot_id}] settled a bull rush in group [{group_id}] (attacks={len(result.attacks)})",
+            f"Bot [{bot_id}] settled a bull rush in group [{group_id}], attacks [{len(result.attacks)}]",
         )
     )
     for count, attack in enumerate(result.attacks, start=1):

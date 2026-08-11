@@ -2,6 +2,12 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。
 
+## [Unreleased]
+
+### Changed
+
+- 统一冲击结算事件文案。
+
 ## [0.1.3] - 2026-08-11
 
 ### Added
