@@ -49,11 +49,23 @@ def test_full_entries_force_immediate_settlement():
     assert game.settle(group_id=1, drunk=False, now=115.0) is None
 
 
-
 def test_open_respects_the_group_cooldown_after_settlement():
     game = BullRushGame(rng_seed=1)
     assert game.open(group_id=1, now=100.0, window_sec=15, cooldown_sec=30)
 
-    assert game.settle(group_id=1, drunk=False, now=115.0) is None
+    result = game.settle(group_id=1, drunk=False, now=115.0)
+    assert result is not None
+    assert result.no_participant is True
     assert not game.open(group_id=1, now=115.0, window_sec=15, cooldown_sec=30)
     assert game.open(group_id=1, now=130.0, window_sec=15, cooldown_sec=30)
+
+
+def test_empty_session_settles_as_no_participant():
+    game = BullRushGame(rng_seed=1)
+    assert game.open(group_id=1, now=100.0, window_sec=15, cooldown_sec=30)
+
+    result = game.settle(group_id=1, drunk=False, now=115.0)
+
+    assert result is not None
+    assert result.attacks == ()
+    assert result.no_participant is True

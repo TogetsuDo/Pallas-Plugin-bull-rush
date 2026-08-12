@@ -1,8 +1,7 @@
 from io import BytesIO
 
-from PIL import Image
-
 from game import RushAttack, RushEffect
+from PIL import Image
 from texts import OPENING_TEXT, render_attack_text, render_join_text, resized_opening_image
 
 

@@ -21,6 +21,7 @@ class RushAttack:
 @dataclass(frozen=True)
 class RushResult:
     attacks: tuple[RushAttack, ...]
+    no_participant: bool = False
 
 
 @dataclass
@@ -58,7 +59,7 @@ class BullRushGame:
             return None
         del self._sessions[group_id]
         if not session.tickets:
-            return None
+            return RushResult(attacks=(), no_participant=True)
 
         attack_count = 1 if not drunk else min(len(session.tickets), self._random.randint(2, 4))
         tickets = dict(session.tickets)
