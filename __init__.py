@@ -23,7 +23,7 @@ __plugin_meta__ = PluginMetadata(
     description="帕拉斯发起冲击，回应者将随机承受牛角或源石法术。",
     usage=join_usage(
         usage_line("牛牛冲击", "发起一轮冲击"),
-        usage_line("牛牛不要", "在应战窗口内入局"),
+        usage_line("牛牛不要 / 牛牛应战 / 牛牛迎战", "在应战窗口内入局"),
     ),
     type="application",
     homepage=PLUGIN_HOMEPAGE,
@@ -34,11 +34,14 @@ __plugin_meta__ = PluginMetadata(
         "menu_template": PLUGIN_MENU_TEMPLATE,
         "reload_policy": "metadata",
         "ingress_route": {"passive": True},
-        "exact_plaintexts": ["牛牛冲击", "牛牛不要"],
-        "ingress_fanout": {"scope": "always", "plaintexts": ["牛牛冲击", "牛牛不要"]},
+        "exact_plaintexts": ["牛牛冲击", "牛牛不要", "牛牛应战", "牛牛迎战"],
+        "ingress_fanout": {
+            "scope": "always",
+            "plaintexts": ["牛牛冲击", "牛牛不要", "牛牛应战", "牛牛迎战"],
+        },
         "command_permissions": command_perm_list(
             command_perm_row("bull_rush.start", "牛牛冲击", "everyone"),
-            command_perm_row("bull_rush.join", "牛牛不要", "everyone"),
+            command_perm_row("bull_rush.join", "牛牛不要 / 牛牛应战 / 牛牛迎战", "everyone"),
         ),
         "command_limits": command_limit_list(
             command_limit_row("bull_rush.start", 5),
@@ -58,7 +61,7 @@ __plugin_meta__ = PluginMetadata(
                 "func": "应战",
                 "trigger_method": "on_message",
                 "trigger_scene": SCENE_GROUP,
-                "trigger_condition": "牛牛不要",
+                "trigger_condition": "牛牛不要 / 牛牛应战 / 牛牛迎战",
                 "command_permission": "bull_rush.join",
                 "brief_des": "加入当前冲击。",
                 "detail_des": "窗口结束时，牛牛会从回应者中随机选择目标。",
@@ -72,8 +75,11 @@ __plugin_meta__ = PluginMetadata(
                 chunks=[
                     {
                         "title": "怎么玩",
-                        "content": "发送「牛牛冲击」开局；短暂等待期间发送「牛牛不要」即可入局，之后自动结算。",
-                        "keywords": "冲击,不要,加入,怎么玩",
+                        "content": (
+                            "发送「牛牛冲击」开局；短暂等待期间发送「牛牛不要」「牛牛应战」或「牛牛迎战」"
+                            "即可入局，之后自动结算。"
+                        ),
+                        "keywords": "冲击,不要,应战,迎战,加入,怎么玩",
                     }
                 ],
             )

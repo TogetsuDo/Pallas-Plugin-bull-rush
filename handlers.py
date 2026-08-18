@@ -38,8 +38,11 @@ async def is_bull_rush_start(event: GroupMessageEvent) -> bool:
     return event.get_plaintext().strip() == "牛牛冲击"
 
 
+_JOIN_TRIGGERS = ("牛牛不要", "牛牛应战", "牛牛迎战")
+
+
 async def is_bull_rush_join(event: GroupMessageEvent) -> bool:
-    return event.get_plaintext().strip() == "牛牛不要"
+    return event.get_plaintext().strip() in _JOIN_TRIGGERS
 
 
 start_matcher = on_message(
