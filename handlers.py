@@ -11,6 +11,7 @@ from nonebot.rule import Rule
 
 from pallas.api.logging import format_plugin_event
 from pallas.api.perm import group_message_permission_for_command
+from pallas.api.platform import resolve_group_admin_capability
 from pallas.core.platform.multi_bot.dedup import try_claim_group_message_once
 
 try:
@@ -35,7 +36,13 @@ _settle_lock = asyncio.Lock()
 
 
 async def is_bull_rush_start(event: GroupMessageEvent) -> bool:
-    return event.get_plaintext().strip() == "牛牛冲击"
+    if event.get_plaintext().strip() != "牛牛冲击":
+        return False
+    try:
+        return await resolve_group_admin_capability(event.group_id, int(event.self_id)) is True
+    except Exception as e:
+        logger.debug("bull_rush: bot admin check failed bot=[{}] group=[{}]: {}", event.self_id, event.group_id, e)
+        return False
 
 
 _JOIN_TRIGGERS = ("牛牛不要", "牛牛应战", "牛牛迎战")

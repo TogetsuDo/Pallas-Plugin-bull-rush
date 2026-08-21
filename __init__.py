@@ -1,6 +1,6 @@
 from nonebot.plugin import PluginMetadata
 
-from pallas.api.commands import command_limit_list, command_limit_row, command_perm_list, command_perm_row
+from pallas.api.commands import command_limit_list, command_limit_row
 from pallas.api.metadata import (
     PLUGIN_EXTRA_VERSION,
     PLUGIN_HOMEPAGE,
@@ -10,6 +10,7 @@ from pallas.api.metadata import (
     knowledge_source_row,
     usage_line,
 )
+from pallas.api.platform import group_admin_owner_ingress_route
 
 try:
     from . import handlers as _handlers  # noqa: F401
@@ -33,16 +34,8 @@ __plugin_meta__ = PluginMetadata(
         "version": PLUGIN_EXTRA_VERSION,
         "menu_template": PLUGIN_MENU_TEMPLATE,
         "reload_policy": "metadata",
-        "ingress_route": {"passive": True},
+        "ingress_route": group_admin_owner_ingress_route(passive=True),
         "exact_plaintexts": ["牛牛冲击", "牛牛不要", "牛牛应战", "牛牛迎战"],
-        "ingress_fanout": {
-            "scope": "always",
-            "plaintexts": ["牛牛冲击", "牛牛不要", "牛牛应战", "牛牛迎战"],
-        },
-        "command_permissions": command_perm_list(
-            command_perm_row("bull_rush.start", "牛牛冲击", "everyone"),
-            command_perm_row("bull_rush.join", "牛牛不要 / 牛牛应战 / 牛牛迎战", "everyone"),
-        ),
         "command_limits": command_limit_list(
             command_limit_row("bull_rush.start", 5),
             command_limit_row("bull_rush.join", 2),
