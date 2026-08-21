@@ -2,6 +2,12 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。
 
+## [Unreleased]
+
+### Changed
+
+- 「牛牛冲击」仅群管牛可发起；多牛同群时接入群管 owner 入口，开局与入局由具备群管身份的牛统一接管。
+
 ## [0.3.0] - 2026-08-18
 
 ### Added
