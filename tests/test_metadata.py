@@ -8,3 +8,4 @@ def test_metadata_declares_group_admin_owner_without_fanout() -> None:
     assert "ingress_fanout" not in extra
     assert "command_permissions" not in extra
     assert extra["exact_plaintexts"] == ["牛牛冲击", "牛牛不要", "牛牛应战", "牛牛迎战"]
+    assert extra["version"] == "0.4.0"

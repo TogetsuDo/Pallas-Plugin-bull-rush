@@ -2,7 +2,6 @@ from nonebot.plugin import PluginMetadata
 
 from pallas.api.commands import command_limit_list, command_limit_row
 from pallas.api.metadata import (
-    PLUGIN_EXTRA_VERSION,
     PLUGIN_HOMEPAGE,
     PLUGIN_MENU_TEMPLATE,
     SCENE_GROUP,
@@ -31,7 +30,7 @@ __plugin_meta__ = PluginMetadata(
     supported_adapters={"~onebot.v11"},
     extra={
         "help_tag": "fun",
-        "version": PLUGIN_EXTRA_VERSION,
+        "version": "0.4.0",
         "menu_template": PLUGIN_MENU_TEMPLATE,
         "reload_policy": "metadata",
         "ingress_route": group_admin_owner_ingress_route(passive=True),
